@@ -28,7 +28,7 @@ namespace GestioneContiCorrenti1
             {
                 if (Conto[i] == contoCercato)
                 {
-                    lbl_Risultato1.Text = ("Intestatario " + Nome[i]  + " Saldo " + Saldo[i]);
+                    lbl_Risultato1.Text = (Nome[i]  + " Saldo " + Saldo[i]);
                     trovato = true;
                 }
             }
@@ -79,6 +79,25 @@ namespace GestioneContiCorrenti1
             }
 
         }
+
+        private void btn_n4_Click(object sender, EventArgs e)
+        {     
+            lst_ContoInRosso.Items.Clear();
+
+            for (int i = 0; i < Saldo.Length; i++)
+            {
+                if (Saldo[i] < 0)
+                {
+                    lst_ContoInRosso.Items.Add(Nome[i]);
+                }
+            }
+        }
+
+
+    }
     }
     
-}
+    
+    
+    
+
